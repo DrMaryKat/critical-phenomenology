@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Phenomenology | Independent Study | Spring 2026</title>
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT STYLES
+           ============================================ */
+        :root {
+            --purple-deep: #4A1C6F;
+            --purple-medium: #6B3FA0;
+            --purple-light: #9B6DD0;
+            --purple-pale: #E8DFF5;
+            --gold-deep: #B8860B;
+            --gold-medium: #DAA520;
+            --gold-light: #FFD700;
+            --gold-pale: #FFF8DC;
+            --cream: #FFFEF7;
+            --charcoal: #2C2C2C;
+            --gray-dark: #4A4A4A;
+            --gray-medium: #6E6E6E;
+            --gray-light: #E5E5E5;
+            --white: #FFFFFF;
+            --success: #2E7D32;
+            --warning: #F57C00;
+            --shadow-soft: 0 2px 15px rgba(74, 28, 111, 0.1);
+            --shadow-medium: 0 4px 20px rgba(74, 28, 111, 0.15);
+            --shadow-strong: 0 8px 30px rgba(74, 28, 111, 0.2);
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.3s ease;
+            --border-radius: 8px;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background: linear-gradient(135deg, var(--cream) 0%, var(--purple-pale) 100%);
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           ACCESSIBILITY - SKIP LINK
+           ============================================ */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--purple-deep);
+            color: var(--white);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            z-index: 10000;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--gold-medium);
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        header {
+            background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-medium) 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .institution {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .course-subtitle {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--gold-pale);
+            margin-bottom: 20px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+        }
+
+        .course-meta span {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--purple-deep);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-list a:hover,
+        .nav-list a:focus {
+            background: var(--purple-pale);
+            border-bottom-color: var(--gold-medium);
+        }
+
+        .nav-list a.active {
+            border-bottom-color: var(--purple-medium);
+            background: var(--purple-pale);
+        }
+
+        /* ============================================
+           MAIN CONTENT AREA
+           ============================================ */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 40px;
+            padding: 40px;
+            border-left: 5px solid var(--purple-medium);
+        }
+
+        h2 {
+            color: var(--purple-deep);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 .icon {
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            color: var(--purple-medium);
+            font-size: 1.4rem;
+            margin: 25px 0 15px;
+        }
+
+        h4 {
+            color: var(--gray-dark);
+            font-size: 1.15rem;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* ============================================
+           PROGRESS TRACKER
+           ============================================ */
+        .progress-section {
+            background: linear-gradient(135deg, var(--gold-pale) 0%, var(--white) 100%);
+            border-left-color: var(--gold-deep);
+        }
+
+        .progress-container {
+            margin: 25px 0;
+        }
+
+        .progress-bar-wrapper {
+            background: var(--gray-light);
+            border-radius: 20px;
+            height: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--purple-medium) 0%, var(--gold-medium) 100%);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 0.9rem;
+            min-width: 50px;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--purple-pale);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--purple-deep);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+            margin-top: 5px;
+        }
+
+        /* ============================================
+           WEEK MODULES
+           ============================================ */
+        .week-module {
+            border: 2px solid var(--purple-pale);
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: var(--transition-medium);
+        }
+
+        .week-module:hover {
+            box-shadow: var(--shadow-medium);
+        }
+
+        .week-header {
+            background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-medium) 100%);
+            color: var(--white);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+
+        .week-header:hover {
+            background: linear-gradient(135deg, var(--purple-medium) 0%, var(--purple-light) 100%);
+        }
+
+        .week-header h3 {
+            color: var(--white);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .week-number {
+            background: var(--gold-medium);
+            color: var(--purple-deep);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .week-toggle {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .week-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .week-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .week-content.expanded {
+            padding: 25px;
+            max-height: 5000px;
+        }
+
+        .week-completion {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: var(--purple-pale);
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+        }
+
+        .week-completion input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--purple-medium);
+            cursor: pointer;
+        }
+
+        .week-completion label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           LEARNING OBJECTIVES
+           ============================================ */
+        .objectives-list {
+            background: var(--gold-pale);
+            padding: 20px 25px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--gold-deep);
+        }
+
+        .objectives-list h4 {
+            color: var(--gold-deep);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .objectives-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .objectives-list li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+        }
+
+        .objectives-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold-deep);
+            font-weight: bold;
+        }
+
+        /* ============================================
+           READING ASSIGNMENTS
+           ============================================ */
+        .reading-card {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            border: 2px solid var(--purple-pale);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .reading-card h4 {
+            color: var(--purple-deep);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reading-card h4::before {
+            content: '📖';
+        }
+
+        .required-badge {
+            background: var(--purple-medium);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .supplementary-badge {
+            background: var(--gold-medium);
+            color: var(--charcoal);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .citation {
+            font-style: italic;
+            padding: 15px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 3px solid var(--purple-light);
+        }
+
+        .page-range {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* ============================================
+           INTERACTIVE EXERCISES
+           ============================================ */
+        .exercise-container {
+            background: var(--white);
+            border: 2px solid var(--purple-pale);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--purple-medium);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .exercise-title {
+            margin: 0;
+            color: var(--purple-deep);
+        }
+
+        .exercise-type {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Reflection Prompts */
+        .reflection-prompt {
+            background: linear-gradient(135deg, var(--purple-pale) 0%, var(--cream) 100%);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+        }
+
+        .reflection-prompt p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .reflection-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid var(--purple-pale);
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: var(--transition-fast);
+        }
+
+        .reflection-textarea:focus {
+            outline: none;
+            border-color: var(--purple-medium);
+            box-shadow: 0 0 0 3px var(--purple-pale);
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--gray-medium);
+            margin-top: 5px;
+        }
+
+        /* Save Button */
+        .save-btn {
+            background: linear-gradient(135deg, var(--purple-medium) 0%, var(--purple-deep) 100%);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            margin-top: 15px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        .saved-indicator {
+            color: var(--success);
+            font-weight: bold;
+            margin-left: 15px;
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .saved-indicator.show {
+            opacity: 1;
+        }
+
+        /* ============================================
+           FLASHCARDS
+           ============================================ */
+        .flashcard-deck {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .flashcard {
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-medium) 100%);
+            color: var(--white);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, var(--gold-pale) 0%, var(--white) 100%);
+            color: var(--charcoal);
+            transform: rotateY(180deg);
+            border: 2px solid var(--gold-medium);
+        }
+
+        .flashcard-term {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .flashcard-hint {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .flashcard-definition {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .flashcard-btn {
+            background: var(--purple-medium);
+            color: var(--white);
+            border: none;
+            padding: 10px 25px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .flashcard-btn:hover {
+            background: var(--purple-deep);
+        }
+
+        /* ============================================
+           COMPARISON TABLES
+           ============================================ */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table th {
+            background: var(--purple-deep);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-light);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--purple-pale);
+        }
+
+        .comparison-table tr:hover {
+            background: var(--gold-pale);
+        }
+
+        /* ============================================
+           PHILOSOPHER CARDS
+           ============================================ */
+        .philosopher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .philosopher-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-medium);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .philosopher-card:hover,
+        .philosopher-card:focus {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-strong);
+            border-color: var(--gold-medium);
+        }
+
+        .philosopher-card.expanded {
+            grid-column: 1 / -1;
+        }
+
+        .philosopher-header {
+            background: linear-gradient(135deg, var(--purple-medium) 0%, var(--purple-deep) 100%);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .philosopher-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .philosopher-dates {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .philosopher-body {
+            padding: 20px;
+        }
+
+        .philosopher-contribution {
+            font-weight: bold;
+            color: var(--purple-deep);
+            margin-bottom: 10px;
+        }
+
+        .philosopher-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .philosopher-card.expanded .philosopher-details {
+            display: block;
+        }
+
+        .key-works {
+            background: var(--gold-pale);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+
+        .key-works h5 {
+            color: var(--gold-deep);
+            margin-bottom: 10px;
+        }
+
+        /* ============================================
+           WORKSHEETS & HANDOUTS
+           ============================================ */
+        .worksheet {
+            background: var(--white);
+            border: 3px dashed var(--purple-light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .worksheet-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+
+        .worksheet-title {
+            color: var(--purple-deep);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .worksheet-instructions {
+            background: var(--gold-pale);
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .worksheet-question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: var(--purple-medium);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .worksheet-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: var(--transition-fast);
+        }
+
+        .worksheet-input:focus {
+            outline: none;
+            border-color: var(--purple-medium);
+        }
+
+        /* Handout Styles */
+        .handout {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            border: 2px solid var(--purple-medium);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .handout::before {
+            content: '📋 HANDOUT';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--purple-medium);
+            color: var(--white);
+            padding: 4px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .handout-title {
+            color: var(--purple-deep);
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .definition-box {
+            background: var(--purple-pale);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 4px solid var(--purple-deep);
+        }
+
+        .definition-term {
+            font-weight: bold;
+            color: var(--purple-deep);
+            font-size: 1.1rem;
+        }
+
+        .definition-text {
+            margin-top: 10px;
+        }
+
+        /* ============================================
+           QUIZ COMPONENTS
+           ============================================ */
+        .quiz-container {
+            background: var(--white);
+            border: 2px solid var(--purple-pale);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+
+        .quiz-question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--cream);
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--purple-light);
+            background: var(--purple-pale);
+        }
+
+        .quiz-option input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--purple-medium);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #E8F5E9;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #D32F2F;
+            background: #FFEBEE;
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: #E8F5E9;
+            border-left: 4px solid var(--success);
+        }
+
+        .quiz-feedback.incorrect {
+            background: #FFEBEE;
+            border-left: 4px solid #D32F2F;
+        }
+
+        .check-answer-btn {
+            background: var(--gold-medium);
+            color: var(--charcoal);
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .check-answer-btn:hover {
+            background: var(--gold-deep);
+            color: var(--white);
+        }
+
+        /* ============================================
+           REQUIRED TEXT SECTION
+           ============================================ */
+        .required-text-section {
+            background: linear-gradient(135deg, var(--purple-pale) 0%, var(--cream) 100%);
+            border: 3px solid var(--purple-medium);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .required-text-section h3 {
+            color: var(--purple-deep);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .book-display {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .book-title {
+            font-size: 1.8rem;
+            color: var(--purple-deep);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .book-author {
+            font-size: 1.2rem;
+            color: var(--gold-deep);
+            margin-bottom: 15px;
+        }
+
+        .book-details {
+            color: var(--gray-medium);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           DISSERTATION PREP SECTION
+           ============================================ */
+        .dissertation-prep {
+            background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream) 100%);
+            border-left-color: var(--gold-deep);
+        }
+
+        .milestone-tracker {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .milestone {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            border: 2px solid var(--gray-light);
+            transition: var(--transition-fast);
+        }
+
+        .milestone:hover {
+            border-color: var(--gold-medium);
+        }
+
+        .milestone-checkbox {
+            width: 25px;
+            height: 25px;
+            accent-color: var(--gold-deep);
+        }
+
+        .milestone-text {
+            flex: 1;
+        }
+
+        .milestone-week {
+            background: var(--purple-pale);
+            color: var(--purple-deep);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* ============================================
+           PRINT STYLES
+           ============================================ */
+        .print-btn {
+            background: var(--gray-medium);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
+        }
+
+        .print-btn:hover {
+            background: var(--charcoal);
+        }
+
+        @media print {
+            body {
+                background: white;
+                font-size: 11pt;
+            }
+
+            header, nav, .print-btn, .save-btn, .check-answer-btn,
+            .flashcard-controls, .week-toggle, .progress-section {
+                display: none !important;
+            }
+
+            section {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+
+            .week-content {
+                max-height: none !important;
+                padding: 20px !important;
+            }
+
+            .flashcard {
+                height: auto;
+                perspective: none;
+            }
+
+            .flashcard-inner {
+                transform: none !important;
+            }
+
+            .flashcard-front, .flashcard-back {
+                position: relative;
+                backface-visibility: visible;
+                transform: none !important;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .course-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-list {
+                flex-direction: column;
+            }
+
+            .nav-list a {
+                text-align: center;
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+
+            .nav-list a:hover,
+            .nav-list a:focus,
+            .nav-list a.active {
+                border-left-color: var(--gold-medium);
+                border-bottom-color: transparent;
+            }
+
+            section {
+                padding: 25px 20px;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+
+            .philosopher-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flashcard-deck {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .completed .week-header {
+            background: linear-gradient(135deg, var(--success) 0%, #388E3C 100%);
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="header-content">
+            <p class="institution">Southern Connecticut State University</p>
+            <h1>Critical Phenomenology</h1>
+            <p class="course-subtitle">Independent Study for Doctoral Candidates</p>
+            <div class="course-meta">
+                <span>📅 Spring 2026</span>
+                <span>⏱️ 8 Weeks</span>
+                <span>📚 Asynchronous</span>
+                <span>🎓 Doctoral Level</span>
+            </div>
+        </div>
+    </header>
+
+    <nav aria-label="Course navigation">
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li><a href="#overview" class="active">Overview</a></li>
+                <li><a href="#progress">Progress</a></li>
+                <li><a href="#required-text">Required Text</a></li>
+                <li><a href="#weeks">Weekly Modules</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#dissertation">Dissertation Prep</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- ================================
+             COURSE OVERVIEW
+             ================================ -->
+        <section id="overview">
+            <h2><span class="icon">📋</span> Course Overview</h2>
+            
+            <p>Welcome to this independent study course in <strong>Critical Phenomenology</strong>. This eight-week asynchronous course provides doctoral candidates with a rigorous introduction to critical phenomenological approaches that extend classical phenomenology to examine power structures, embodied experience, and social justice in educational contexts.</p>
+
+            <p>Critical phenomenology emerges at the intersection of classical phenomenological inquiry—rooted in the works of Husserl and Heidegger—and critical theories that foreground questions of power, marginalization, and structural inequity. As a methodological framework, it offers powerful tools for examining lived experience while attending to the social, political, and historical conditions that shape that experience.</p>
+
+            <h3>Course Objectives</h3>
+            <div class="objectives-list">
+                <h4>Upon completing this course, you will be able to:</h4>
+                <ul>
+                    <li>Articulate the foundational concepts of classical phenomenology and their evolution into critical phenomenology</li>
+                    <li>Analyze the contributions of key critical phenomenologists including Sara Ahmed, Frantz Fanon, Simone de Beauvoir, and Iris Marion Young</li>
+                    <li>Apply critical phenomenological methods to examine educational phenomena and leadership practices</li>
+                    <li>Evaluate the intersections of embodiment, power, and lived experience in educational settings</li>
+                    <li>Develop a critical phenomenological framework suitable for dissertation research</li>
+                    <li>Critique and synthesize theoretical positions across diverse critical phenomenological traditions</li>
+                </ul>
+            </div>
+
+            <h3>Course Structure</h3>
+            <p>This independent study course is designed for self-directed learning with structured weekly modules. Each week includes readings from our required text, interactive exercises to deepen understanding, reflective writing prompts, and practical applications relevant to dissertation research. You will meet with your faculty mentor for 30-45 minutes weekly to discuss your progress, questions, and developing research framework.</p>
+
+            <div class="handout">
+                <h4 class="handout-title">Learning Contract Guidelines</h4>
+                <p>As an independent study student, you are expected to:</p>
+                <ul>
+                    <li>Complete all assigned readings before your weekly meeting</li>
+                    <li>Engage actively with interactive exercises and reflection prompts</li>
+                    <li>Maintain a phenomenological research journal throughout the course</li>
+                    <li>Submit weekly written reflections (500-750 words)</li>
+                    <li>Develop a preliminary dissertation framework using critical phenomenological methods</li>
+                    <li>Present your framework in a final synthesis paper (4,000-5,000 words)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================================
+             PROGRESS TRACKER
+             ================================ -->
+        <section id="progress" class="progress-section">
+            <h2><span class="icon">📊</span> Your Progress</h2>
+            
+            <div class="progress-container">
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;">
+                        <span id="progressText">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="weeksCompleted">0</div>
+                    <div class="stat-label">Weeks Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="exercisesCompleted">0</div>
+                    <div class="stat-label">Exercises Done</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="reflectionsWritten">0</div>
+                    <div class="stat-label">Reflections Written</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="quizzesPassed">0</div>
+                    <div class="stat-label">Quizzes Passed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================
+             REQUIRED TEXT
+             ================================ -->
+        <section id="required-text">
+            <h2><span class="icon">📖</span> Required Text</h2>
+            
+            <div class="required-text-section">
+                <h3>Course Text</h3>
+                <div class="book-display">
+                    <p class="book-title">50 Concepts for a Critical Phenomenology</p>
+                    <p class="book-author">Edited by Gail Weiss, Ann V. Murphy, and Gayle Salamon</p>
+                    <p class="book-details">Northwestern University Press, 2020<br>ISBN: 978-0810141148</p>
+                </div>
+                <p style="margin-top: 20px; font-style: italic;">This anthology provides accessible entry points into critical phenomenological concepts through short, focused essays by leading scholars.</p>
+            </div>
+
+            <h3>About This Text</h3>
+            <p><em>50 Concepts for a Critical Phenomenology</em> represents a landmark collection that maps the terrain of critical phenomenology through fifty carefully selected concepts. Each essay, written by prominent scholars in the field, offers a concise yet rigorous exploration of concepts essential to understanding how phenomenology can address questions of power, embodiment, and social justice.</p>
+
+            <p>The text is particularly valuable for doctoral students because it demonstrates how traditional phenomenological concepts—such as intentionality, embodiment, and intersubjectivity—can be reimagined through critical lenses that attend to race, gender, disability, colonialism, and other axes of difference. Rather than presenting a single unified theory, the collection showcases the productive diversity of critical phenomenological approaches.</p>
+
+            <h3>How to Use This Text</h3>
+            <p>Each week, you will read selected chapters that correspond to the weekly theme. The readings are designed to build cumulatively, beginning with foundational concepts and moving toward more specialized applications. You are encouraged to read actively, annotating passages that resonate with your research interests and noting questions for discussion in your weekly meetings.</p>
+        </section>
+
+        <!-- ================================
+             WEEKLY MODULES
+             ================================ -->
+        <section id="weeks">
+            <h2><span class="icon">📅</span> Weekly Modules</h2>
+
+            <!-- WEEK 1 -->
+            <div class="week-module" id="week1">
+                <div class="week-header" onclick="toggleWeek('week1')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 1</span>
+                        <h3>Foundations: From Classical to Critical Phenomenology</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week1-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Define phenomenology and its core methodological commitments</li>
+                            <li>Trace the development from Husserlian phenomenology to critical phenomenology</li>
+                            <li>Identify key critiques that motivated the "critical turn" in phenomenology</li>
+                            <li>Articulate why critical phenomenology matters for educational research</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Weiss, G., Murphy, A. V., & Salamon, G. (2020). Introduction: Transformative descriptions. In <em>50 Concepts for a Critical Phenomenology</em> (pp. xi-xiv). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Guenther, L. (2020). Critical phenomenology. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 11-16). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Al-Saji, A. (2020). Phenomenological reduction. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 267-273). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Key Concepts: Classical Phenomenology</h4>
+                        
+                        <div class="definition-box">
+                            <p class="definition-term">Phenomenology</p>
+                            <p class="definition-text">The philosophical study of the structures of experience and consciousness. Phenomenology investigates how things appear to us in and through experience, bracketing assumptions about their independent existence to focus on the phenomena themselves.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Epoché (Bracketing)</p>
+                            <p class="definition-text">The methodological suspension of the "natural attitude"—our everyday assumptions about the world's objective existence—to attend purely to how phenomena present themselves in consciousness.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Intentionality</p>
+                            <p class="definition-text">The fundamental structure of consciousness as always being consciousness <em>of</em> something. Consciousness is inherently relational, directed toward objects, ideas, or states of affairs.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Lifeworld (Lebenswelt)</p>
+                            <p class="definition-text">The pre-theoretical, lived world of everyday experience that serves as the ground for all scientific and theoretical knowledge. The lifeworld encompasses our embodied, practical engagement with the world.</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">✍️</div>
+                            <div>
+                                <h4 class="exercise-title">Reflection Exercise: Your Phenomenological Turn</h4>
+                                <p class="exercise-type">Written Reflection | 300-500 words</p>
+                            </div>
+                        </div>
+                        
+                        <div class="reflection-prompt">
+                            <p>Consider a moment in your educational or professional experience when you became acutely aware of how your social position (gender, race, class, ability, etc.) shaped your experience of a space, interaction, or institution. Describe this moment phenomenologically—that is, focus on how it appeared to you, what you felt in your body, what meanings emerged.</p>
+                            <p><strong>Then reflect:</strong> What would a "classical" phenomenological account miss about this experience? Why might a critical lens be necessary to fully understand it?</p>
+                        </div>
+
+                        <textarea class="reflection-textarea" id="week1-reflection" placeholder="Begin your reflection here..." aria-label="Week 1 reflection response"></textarea>
+                        <div class="char-count"><span id="week1-count">0</span> characters</div>
+                        <button class="save-btn" onclick="saveReflection('week1')">Save Reflection</button>
+                        <span class="saved-indicator" id="week1-saved">✓ Saved</span>
+                    </div>
+
+                    <h4>Interactive Exercise: Comparing Approaches</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Classical Phenomenology</th>
+                                <th>Critical Phenomenology</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Primary Question</strong></td>
+                                <td>How do things appear to consciousness?</td>
+                                <td>How do power structures shape what and how things appear?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Subject Position</strong></td>
+                                <td>Universal, transcendental consciousness</td>
+                                <td>Historically situated, embodied, socially positioned</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bracketing</strong></td>
+                                <td>Suspends natural attitude to reach pure phenomena</td>
+                                <td>Questions whether complete bracketing is possible; examines what gets bracketed out</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Political Stance</strong></td>
+                                <td>Ostensibly neutral, descriptive</td>
+                                <td>Explicitly engaged with justice, liberation, critique</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Key Figures</strong></td>
+                                <td>Husserl, Heidegger, Merleau-Ponty</td>
+                                <td>Fanon, de Beauvoir, Ahmed, Young, Alcoff</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="quiz-container">
+                        <h4>Knowledge Check</h4>
+                        <div class="quiz-question" data-correct="c">
+                            <p class="quiz-question-text">What distinguishes critical phenomenology from classical phenomenology?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="a">
+                                    Critical phenomenology abandons the focus on lived experience
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="b">
+                                    Critical phenomenology uses quantitative rather than qualitative methods
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="c">
+                                    Critical phenomenology examines how power and social position shape experience
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="d">
+                                    Critical phenomenology rejects all of Husserl's methodological insights
+                                </label>
+                            </div>
+                            <button class="check-answer-btn" onclick="checkAnswer(this)">Check Answer</button>
+                            <div class="quiz-feedback correct">
+                                <strong>Correct!</strong> Critical phenomenology retains the focus on lived experience while adding attention to how structures of power, oppression, and social position fundamentally shape that experience.
+                            </div>
+                            <div class="quiz-feedback incorrect">
+                                <strong>Not quite.</strong> The correct answer is C. Critical phenomenology extends rather than abandons phenomenological inquiry, adding attention to power structures and social position.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week1" onchange="updateProgress()">
+                        <label for="complete-week1">I have completed all Week 1 materials and am ready to move to Week 2</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 2 -->
+            <div class="week-module" id="week2">
+                <div class="week-header" onclick="toggleWeek('week2')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 2</span>
+                        <h3>Embodiment and Situated Knowledge</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week2-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Explain Merleau-Ponty's concept of the "lived body" and its significance</li>
+                            <li>Analyze how embodiment is always already gendered, racialized, and situated</li>
+                            <li>Apply concepts of embodied knowledge to educational research contexts</li>
+                            <li>Critique the mind/body dualism through phenomenological perspectives</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Fielding, H. (2020). Body. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 49-55). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Dolezal, L. (2020). Intercorporeality. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 185-191). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Weiss, G. (2020). Body schema and body image. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 56-62). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Key Concepts: Embodiment</h4>
+                        
+                        <div class="definition-box">
+                            <p class="definition-term">Lived Body (Leib)</p>
+                            <p class="definition-text">The body as experienced from within, as the locus of perception and action, distinct from the objective body (Körper) studied by science. The lived body is our mode of being-in-the-world.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Body Schema</p>
+                            <p class="definition-text">The pre-reflective, dynamic system of sensorimotor capacities that enables movement and action. The body schema operates below the threshold of consciousness, organizing our practical engagement with the world.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Body Image</p>
+                            <p class="definition-text">Our conscious, reflective experience of our bodies, shaped by cultural norms, social feedback, and personal history. Body image can be distorted by oppressive social conditions.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Intercorporeality</p>
+                            <p class="definition-text">The fundamental intertwining of bodies, the way our embodied existence is always already social, shaped by and responsive to other bodies.</p>
+                        </div>
+                    </div>
+
+                    <h4>Philosopher Spotlight</h4>
+                    <div class="philosopher-grid">
+                        <div class="philosopher-card" onclick="togglePhilosopher(this)" tabindex="0">
+                            <div class="philosopher-header">
+                                <p class="philosopher-name">Maurice Merleau-Ponty</p>
+                                <p class="philosopher-dates">1908-1961</p>
+                            </div>
+                            <div class="philosopher-body">
+                                <p class="philosopher-contribution">Foundational theorist of embodied perception and the "lived body"</p>
+                                <div class="philosopher-details">
+                                    <p>Merleau-Ponty's <em>Phenomenology of Perception</em> (1945) established the body as central to philosophical inquiry. He argued that perception is not a cognitive act of a disembodied mind but an achievement of the embodied subject.</p>
+                                    <div class="key-works">
+                                        <h5>Key Works</h5>
+                                        <ul>
+                                            <li><em>Phenomenology of Perception</em> (1945)</li>
+                                            <li><em>The Visible and the Invisible</em> (1964)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="philosopher-card" onclick="togglePhilosopher(this)" tabindex="0">
+                            <div class="philosopher-header">
+                                <p class="philosopher-name">Iris Marion Young</p>
+                                <p class="philosopher-dates">1949-2006</p>
+                            </div>
+                            <div class="philosopher-body">
+                                <p class="philosopher-contribution">Feminist phenomenologist of gendered embodiment and motility</p>
+                                <div class="philosopher-details">
+                                    <p>Young's essay "Throwing Like a Girl" (1980) demonstrated how feminine bodily comportment reflects internalized oppression, showing how gender shapes the lived body's possibilities.</p>
+                                    <div class="key-works">
+                                        <h5>Key Works</h5>
+                                        <ul>
+                                            <li><em>On Female Body Experience</em> (2005)</li>
+                                            <li><em>Justice and the Politics of Difference</em> (1990)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">🔍</div>
+                            <div>
+                                <h4 class="exercise-title">Embodiment Observation Exercise</h4>
+                                <p class="exercise-type">Phenomenological Field Work | 45 minutes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="worksheet">
+                            <div class="worksheet-header">
+                                <h3 class="worksheet-title">Observing Embodied Experience in Educational Spaces</h3>
+                                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+                            </div>
+                            
+                            <div class="worksheet-instructions">
+                                <strong>Instructions:</strong> Spend 20-30 minutes observing an educational space (classroom, library, meeting room, or online learning environment). Focus on how bodies occupy space, move, and interact. Record your observations, then analyze them through a critical phenomenological lens.
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">1</span>
+                                <strong>Describe the physical arrangement of the space. How are bodies positioned in relation to each other and to authority?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your observation..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">2</span>
+                                <strong>Notice patterns of movement. Whose bodies move freely? Whose bodies are constrained?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your observation..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">3</span>
+                                <strong>Attend to gestures, postures, and expressions. What embodied norms are being performed?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your observation..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">4</span>
+                                <strong>Analysis: How might gender, race, ability, or other social positions be shaping the embodied experiences you observed?</strong>
+                                <textarea class="worksheet-input" rows="5" placeholder="Your analysis..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">5</span>
+                                <strong>Connection to Research: How might attention to embodiment inform your dissertation research?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your thoughts..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week2" onchange="updateProgress()">
+                        <label for="complete-week2">I have completed all Week 2 materials and am ready to move to Week 3</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 3 -->
+            <div class="week-module" id="week3">
+                <div class="week-header" onclick="toggleWeek('week3')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 3</span>
+                        <h3>Race, Racism, and Racialized Experience</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week3-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Analyze Fanon's phenomenology of racialized embodiment and colonial experience</li>
+                            <li>Explain how race shapes perception, space, and intersubjective relations</li>
+                            <li>Apply concepts of racial visibility and invisibility to educational contexts</li>
+                            <li>Evaluate the implications of racialized experience for educational leadership</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Ngo, H. (2020). Racist habits. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 293-299). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Guenther, L. (2020). Critical phenomenology. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 11-16). Northwestern University Press. [Re-read with focus on race]
+                        </div>
+                        <div class="citation">
+                            Lee, E. (2020). Atmosphere. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 37-42). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Supplementary Reading <span class="supplementary-badge">Supplementary</span></h4>
+                        <div class="citation">
+                            Fanon, F. (1952/2008). The fact of blackness. In <em>Black Skin, White Masks</em> (pp. 82-108). Grove Press.
+                        </div>
+                        <p class="page-range">Read for deeper context on Fanon's phenomenological analysis</p>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Key Concepts: Race and Phenomenology</h4>
+                        
+                        <div class="definition-box">
+                            <p class="definition-term">Epidermalization</p>
+                            <p class="definition-text">Fanon's term for the process by which racial meaning is inscribed onto the body's surface, making skin color a determinant of social existence and possibility.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">The Racial Gaze</p>
+                            <p class="definition-text">The objectifying look that fixes racialized subjects, disrupting their sense of embodied agency and fragmenting their experience of self.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Racist Habits</p>
+                            <p class="definition-text">The pre-reflective, sedimented patterns of perception and response that perpetuate racism at the level of bodily comportment and immediate experience.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Atmosphere</p>
+                            <p class="definition-text">The affective "climate" or "mood" of a situation that shapes experience prior to explicit cognition. Racialized atmospheres can make spaces feel welcoming or hostile.</p>
+                        </div>
+                    </div>
+
+                    <div class="philosopher-grid">
+                        <div class="philosopher-card" onclick="togglePhilosopher(this)" tabindex="0">
+                            <div class="philosopher-header">
+                                <p class="philosopher-name">Frantz Fanon</p>
+                                <p class="philosopher-dates">1925-1961</p>
+                            </div>
+                            <div class="philosopher-body">
+                                <p class="philosopher-contribution">Foundational theorist of racialized embodiment and colonial experience</p>
+                                <div class="philosopher-details">
+                                    <p>Fanon's phenomenological descriptions of the lived experience of racism—particularly the disruption of the body schema by the white gaze—remain foundational to critical phenomenology of race.</p>
+                                    <div class="key-works">
+                                        <h5>Key Works</h5>
+                                        <ul>
+                                            <li><em>Black Skin, White Masks</em> (1952)</li>
+                                            <li><em>The Wretched of the Earth</em> (1961)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="philosopher-card" onclick="togglePhilosopher(this)" tabindex="0">
+                            <div class="philosopher-header">
+                                <p class="philosopher-name">Linda Martín Alcoff</p>
+                                <p class="philosopher-dates">1955-present</p>
+                            </div>
+                            <div class="philosopher-body">
+                                <p class="philosopher-contribution">Phenomenologist of racial identity and visible identities</p>
+                                <div class="philosopher-details">
+                                    <p>Alcoff's work examines how visible identity markers shape experience and social recognition, developing a phenomenological account of racial identity formation.</p>
+                                    <div class="key-works">
+                                        <h5>Key Works</h5>
+                                        <ul>
+                                            <li><em>Visible Identities</em> (2006)</li>
+                                            <li><em>The Future of Whiteness</em> (2015)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">✍️</div>
+                            <div>
+                                <h4 class="exercise-title">Reflection: Racialized Atmospheres in Education</h4>
+                                <p class="exercise-type">Written Reflection | 500-750 words</p>
+                            </div>
+                        </div>
+                        
+                        <div class="reflection-prompt">
+                            <p>Drawing on this week's readings and your own experience, analyze the "atmosphere" of an educational institution you know well. Consider:</p>
+                            <ul>
+                                <li>How might the space be experienced differently by people of different racial backgrounds?</li>
+                                <li>What "habits" (in the phenomenological sense) might perpetuate racialized experiences?</li>
+                                <li>What would it take to transform this atmosphere?</li>
+                            </ul>
+                        </div>
+
+                        <textarea class="reflection-textarea" id="week3-reflection" placeholder="Begin your reflection here..." aria-label="Week 3 reflection response"></textarea>
+                        <div class="char-count"><span id="week3-count">0</span> characters</div>
+                        <button class="save-btn" onclick="saveReflection('week3')">Save Reflection</button>
+                        <span class="saved-indicator" id="week3-saved">✓ Saved</span>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week3" onchange="updateProgress()">
+                        <label for="complete-week3">I have completed all Week 3 materials and am ready to move to Week 4</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 4 -->
+            <div class="week-module" id="week4">
+                <div class="week-header" onclick="toggleWeek('week4')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 4</span>
+                        <h3>Gender, Sexuality, and Feminist Phenomenology</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week4-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Trace the development of feminist phenomenology from de Beauvoir to contemporary theorists</li>
+                            <li>Analyze how gender shapes embodied experience, space, and motility</li>
+                            <li>Examine phenomenological approaches to sexuality and desire</li>
+                            <li>Apply feminist phenomenological insights to educational leadership contexts</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Heinämaa, S. (2020). Sex and gender. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 311-317). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Salamon, G. (2020). Phenomenology. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 261-266). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Ahmed, S. (2020). Orientation. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 249-255). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Key Concepts: Feminist Phenomenology</h4>
+                        
+                        <div class="definition-box">
+                            <p class="definition-term">Situated Freedom</p>
+                            <p class="definition-text">De Beauvoir's concept that freedom is always exercised within specific situations that constrain and enable action differently for differently positioned subjects.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Inhibited Intentionality</p>
+                            <p class="definition-text">Young's term for the way gendered socialization limits women's bodily engagement with space and tasks, creating a self-imposed restriction of motility.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Sexual Orientation</p>
+                            <p class="definition-text">In Ahmed's phenomenological sense, the direction of one's desire that shapes how one is oriented in space and toward objects and others.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Lived Experience of Gender</p>
+                            <p class="definition-text">The first-person, embodied experience of inhabiting a gendered body within systems that differentially value and constrain based on gender.</p>
+                        </div>
+                    </div>
+
+                    <div class="philosopher-grid">
+                        <div class="philosopher-card" onclick="togglePhilosopher(this)" tabindex="0">
+                            <div class="philosopher-header">
+                                <p class="philosopher-name">Simone de Beauvoir</p>
+                                <p class="philosopher-dates">1908-1986</p>
+                            </div>
+                            <div class="philosopher-body">
+                                <p class="philosopher-contribution">Founder of feminist phenomenology and existentialist ethics</p>
+                                <div class="philosopher-details">
+                                    <p>De Beauvoir's <em>The Second Sex</em> (1949) pioneered the phenomenological analysis of gendered experience, famously arguing that "one is not born, but rather becomes, a woman."</p>
+                                    <div class="key-works">
+                                        <h5>Key Works</h5>
+                                        <ul>
+                                            <li><em>The Second Sex</em> (1949)</li>
+                                            <li><em>The Ethics of Ambiguity</em> (1947)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="philosopher-card" onclick="togglePhilosopher(this)" tabindex="0">
+                            <div class="philosopher-header">
+                                <p class="philosopher-name">Sara Ahmed</p>
+                                <p class="philosopher-dates">1969-present</p>
+                            </div>
+                            <div class="philosopher-body">
+                                <p class="philosopher-contribution">Queer phenomenologist of orientation, emotion, and institutional life</p>
+                                <div class="philosopher-details">
+                                    <p>Ahmed's work brings phenomenology into conversation with queer theory and critical race studies, examining how bodies are oriented in space and toward objects of desire.</p>
+                                    <div class="key-works">
+                                        <h5>Key Works</h5>
+                                        <ul>
+                                            <li><em>Queer Phenomenology</em> (2006)</li>
+                                            <li><em>The Cultural Politics of Emotion</em> (2004)</li>
+                                            <li><em>Living a Feminist Life</em> (2017)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Interactive Concept Map: Flashcards</h4>
+                    <p>Click each card to flip and reveal the definition. Use these to review key concepts.</p>
+                    
+                    <div class="flashcard-deck">
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <p class="flashcard-term">Immanence</p>
+                                    <p class="flashcard-hint">(click to reveal)</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <p class="flashcard-definition">In de Beauvoir's thought, the condition of being confined to mere biological existence, repetitive labor, and lack of transcendence—historically imposed on women through patriarchal structures.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <p class="flashcard-term">Transcendence</p>
+                                    <p class="flashcard-hint">(click to reveal)</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <p class="flashcard-definition">The existentialist capacity to project oneself into the future, to create meaning, and to transform one's situation—historically reserved for men in patriarchal societies.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <p class="flashcard-term">Queer Phenomenology</p>
+                                    <p class="flashcard-hint">(click to reveal)</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <p class="flashcard-definition">Ahmed's approach examining how sexuality shapes spatial orientation, what bodies and objects we are drawn toward, and what happens when we deviate from normative "lines" of desire.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <p class="flashcard-term">Disorientation</p>
+                                    <p class="flashcard-hint">(click to reveal)</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <p class="flashcard-definition">The experience of losing one's bearings when normative orientations fail or are refused—potentially both destabilizing and liberating, opening new directions of existence.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week4" onchange="updateProgress()">
+                        <label for="complete-week4">I have completed all Week 4 materials and am ready to move to Week 5</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 5 -->
+            <div class="week-module" id="week5">
+                <div class="week-header" onclick="toggleWeek('week5')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 5</span>
+                        <h3>Space, Place, and Belonging</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week5-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Analyze phenomenological concepts of space, place, and dwelling</li>
+                            <li>Examine how power structures shape experiences of belonging and exclusion</li>
+                            <li>Apply spatial phenomenology to analyze educational environments</li>
+                            <li>Develop phenomenological descriptions of institutional spaces</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Jacobson, K. (2020). Home. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 173-179). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Stoller, S. (2020). Space. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 323-328). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Guenther, L. (2020). World. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 375-380). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Key Concepts: Phenomenology of Space</h4>
+                        
+                        <div class="definition-box">
+                            <p class="definition-term">Lived Space</p>
+                            <p class="definition-text">Space as experienced, qualitatively differentiated by meaning, mood, and activity—distinct from the homogeneous, measurable space of geometry.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Dwelling</p>
+                            <p class="definition-text">Heidegger's term for the way humans inhabit the world, making places meaningful through care, concern, and the building of a life.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Being-at-home</p>
+                            <p class="definition-text">The experience of familiarity, comfort, and belonging in a place—and its denial to those marginalized by race, gender, class, or other factors.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">World</p>
+                            <p class="definition-text">In phenomenology, the totality of meaningful relations within which we exist—not merely a collection of objects but the horizon of significance structuring experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">🏛️</div>
+                            <div>
+                                <h4 class="exercise-title">Spatial Analysis Worksheet</h4>
+                                <p class="exercise-type">Critical Phenomenological Exercise</p>
+                            </div>
+                        </div>
+                        
+                        <div class="worksheet">
+                            <div class="worksheet-header">
+                                <h3 class="worksheet-title">Analyzing Educational Spaces</h3>
+                                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+                            </div>
+                            
+                            <div class="worksheet-instructions">
+                                <strong>Instructions:</strong> Select an educational space you know well (a classroom, administrative office, library, or common area). Using the concepts from this week's readings, develop a critical phenomenological analysis.
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">1</span>
+                                <strong>Describe the space's "atmosphere." What mood or feeling does it evoke? How does it orient bodies within it?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your analysis..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">2</span>
+                                <strong>Who seems to "belong" in this space? Whose presence might be questioned? How do you know?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your analysis..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">3</span>
+                                <strong>What does the space "afford" different bodies? Consider mobility, visibility, comfort, and access.</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your analysis..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">4</span>
+                                <strong>How might this space be experienced differently based on race, gender, disability, or other social positions?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your analysis..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">5</span>
+                                <strong>Reimagining: What changes would create a more inclusive spatial experience?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your ideas..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week5" onchange="updateProgress()">
+                        <label for="complete-week5">I have completed all Week 5 materials and am ready to move to Week 6</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 6 -->
+            <div class="week-module" id="week6">
+                <div class="week-header" onclick="toggleWeek('week6')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 6</span>
+                        <h3>Time, History, and Collective Memory</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week6-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Analyze phenomenological accounts of lived time and temporality</li>
+                            <li>Examine how trauma, memory, and history shape present experience</li>
+                            <li>Apply temporal phenomenology to understand educational change and persistence</li>
+                            <li>Explore connections between individual and collective temporal experience</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Oksala, J. (2020). Time. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 351-357). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Moran, D. (2020). Horizon. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 179-185). Northwestern University Press.
+                        </div>
+                        <div class="citation">
+                            Morris, D. (2020). Habit. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 143-149). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Key Concepts: Phenomenology of Time</h4>
+                        
+                        <div class="definition-box">
+                            <p class="definition-term">Lived Time</p>
+                            <p class="definition-text">Time as experienced, stretching and contracting based on engagement, mood, and meaning—distinct from the uniform, measurable time of clocks.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Temporal Horizon</p>
+                            <p class="definition-text">The implicit awareness of past (retention) and future (protention) that structures every present moment, giving it depth and direction.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Sedimentation</p>
+                            <p class="definition-text">The process by which past experiences, meanings, and practices settle into the present, becoming the taken-for-granted background of current experience.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Habit</p>
+                            <p class="definition-text">Embodied, acquired dispositions that organize perception and action pre-reflectively. Habits can perpetuate oppressive patterns or be transformed through critical awareness.</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">⏳</div>
+                            <div>
+                                <h4 class="exercise-title">Temporal Phenomenology Exercise</h4>
+                                <p class="exercise-type">Reflection and Analysis</p>
+                            </div>
+                        </div>
+                        
+                        <div class="reflection-prompt">
+                            <p><strong>Part 1: Personal Temporal Experience</strong></p>
+                            <p>Recall a moment in an educational setting when time seemed to speed up or slow down significantly. Describe that experience phenomenologically, attending to bodily sensations, emotional quality, and the relationship between your engagement and your experience of time's passage.</p>
+                        </div>
+
+                        <textarea class="reflection-textarea" id="week6-reflection1" placeholder="Describe your temporal experience..." aria-label="Week 6 reflection part 1" style="min-height: 120px;"></textarea>
+
+                        <div class="reflection-prompt" style="margin-top: 20px;">
+                            <p><strong>Part 2: Institutional Temporality</strong></p>
+                            <p>Consider an educational institution you know. What "sedimented" practices or assumptions from the past continue to shape present experience? How do these temporal structures advantage some and disadvantage others?</p>
+                        </div>
+
+                        <textarea class="reflection-textarea" id="week6-reflection2" placeholder="Analyze institutional temporality..." aria-label="Week 6 reflection part 2" style="min-height: 120px;"></textarea>
+
+                        <button class="save-btn" onclick="saveReflection('week6')">Save Reflections</button>
+                        <span class="saved-indicator" id="week6-saved">✓ Saved</span>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week6" onchange="updateProgress()">
+                        <label for="complete-week6">I have completed all Week 6 materials and am ready to move to Week 7</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 7 -->
+            <div class="week-module" id="week7">
+                <div class="week-header" onclick="toggleWeek('week7')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 7</span>
+                        <h3>Critical Phenomenological Methods</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week7-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Distinguish critical phenomenological methods from traditional phenomenological approaches</li>
+                            <li>Develop skills in phenomenological description and analysis</li>
+                            <li>Apply critical phenomenological methods to educational research questions</li>
+                            <li>Evaluate the strengths and limitations of critical phenomenology as methodology</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Al-Saji, A. (2020). Phenomenological reduction. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 267-273). Northwestern University Press. [Re-read with methodological focus]
+                        </div>
+                        <div class="citation">
+                            Salamon, G. (2020). Phenomenology. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 261-266). Northwestern University Press. [Re-read with methodological focus]
+                        </div>
+                        <div class="citation">
+                            Welsh, T. (2020). Description. In G. Weiss, A. V. Murphy, & G. Salamon (Eds.), <em>50 Concepts for a Critical Phenomenology</em> (pp. 91-97). Northwestern University Press.
+                        </div>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Critical Phenomenological Method: A Guide</h4>
+                        
+                        <p>Critical phenomenology adapts classical phenomenological methods while incorporating attention to power, position, and structural conditions. The following steps outline a critical phenomenological approach to research.</p>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Step 1: Identify the Phenomenon</p>
+                            <p class="definition-text">Select a specific experience or aspect of experience to investigate. In critical phenomenology, phenomena are understood as always situated within structures of power and meaning.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Step 2: Situated Bracketing</p>
+                            <p class="definition-text">Rather than claiming to suspend all assumptions, acknowledge your positionality and work to identify which assumptions can be bracketed while remaining attentive to those that structure the phenomenon itself.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Step 3: Rich Description</p>
+                            <p class="definition-text">Develop detailed descriptions of the phenomenon as experienced, attending to embodiment, affect, spatiality, and temporality. Include attention to how the experience is shaped by social position.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Step 4: Structural Analysis</p>
+                            <p class="definition-text">Identify essential structures of the experience while asking: Essential for whom? Under what conditions? What variations exist across different social positions?</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">Step 5: Critical Interpretation</p>
+                            <p class="definition-text">Connect phenomenological findings to broader structures of power, asking how the experience reflects, reinforces, or resists systemic inequities.</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">🔬</div>
+                            <div>
+                                <h4 class="exercise-title">Method Practice: Mini-Study</h4>
+                                <p class="exercise-type">Applied Research Exercise</p>
+                            </div>
+                        </div>
+                        
+                        <div class="worksheet">
+                            <div class="worksheet-header">
+                                <h3 class="worksheet-title">Conducting a Mini Critical Phenomenological Study</h3>
+                                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+                            </div>
+                            
+                            <div class="worksheet-instructions">
+                                <strong>Instructions:</strong> Select a brief educational experience to analyze (a meeting, a classroom moment, an interaction). Work through each methodological step, developing your skills in critical phenomenological analysis.
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">1</span>
+                                <strong>Phenomenon Selection: What specific experience will you analyze? Why is it significant?</strong>
+                                <textarea class="worksheet-input" rows="3" placeholder="Define your phenomenon..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">2</span>
+                                <strong>Positionality Statement: How does your social position shape your access to and understanding of this phenomenon?</strong>
+                                <textarea class="worksheet-input" rows="3" placeholder="Reflect on your positionality..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">3</span>
+                                <strong>Rich Description: Describe the experience in phenomenological detail (embodiment, space, time, affect).</strong>
+                                <textarea class="worksheet-input" rows="5" placeholder="Develop your description..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">4</span>
+                                <strong>Structural Analysis: What essential structures emerge? How might these vary for differently positioned subjects?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your structural analysis..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">5</span>
+                                <strong>Critical Interpretation: How does this experience connect to broader power structures?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Your critical interpretation..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week7" onchange="updateProgress()">
+                        <label for="complete-week7">I have completed all Week 7 materials and am ready to move to Week 8</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 8 -->
+            <div class="week-module" id="week8">
+                <div class="week-header" onclick="toggleWeek('week8')" tabindex="0" role="button" aria-expanded="false">
+                    <div>
+                        <span class="week-number">Week 8</span>
+                        <h3>Synthesis: Developing Your Critical Phenomenological Framework</h3>
+                    </div>
+                    <button class="week-toggle" aria-label="Toggle week content">▼</button>
+                </div>
+                <div class="week-content" id="week8-content">
+                    <div class="objectives-list">
+                        <h4>Learning Objectives</h4>
+                        <ul>
+                            <li>Synthesize course concepts into a coherent theoretical framework</li>
+                            <li>Develop a preliminary critical phenomenological framework for dissertation research</li>
+                            <li>Articulate the contribution of critical phenomenology to your research questions</li>
+                            <li>Identify next steps for deepening your engagement with critical phenomenology</li>
+                        </ul>
+                    </div>
+
+                    <div class="reading-card">
+                        <h4>Required Reading <span class="required-badge">Required</span></h4>
+                        <div class="citation">
+                            Review selected chapters most relevant to your research interests
+                        </div>
+                        <p class="page-range">This week focuses on synthesis and application rather than new content. Return to chapters that speak most directly to your developing framework.</p>
+                    </div>
+
+                    <div class="handout">
+                        <h4 class="handout-title">Final Synthesis Paper Guidelines</h4>
+                        
+                        <p>Your final synthesis paper (4,000-5,000 words) should develop a preliminary critical phenomenological framework suitable for dissertation research. Include the following elements:</p>
+
+                        <div class="definition-box">
+                            <p class="definition-term">1. Introduction and Research Context (500-750 words)</p>
+                            <p class="definition-text">Introduce your research area and explain why a critical phenomenological approach is appropriate. What questions does your research address, and why do they call for phenomenological inquiry?</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">2. Theoretical Framework (1,500-2,000 words)</p>
+                            <p class="definition-text">Develop your critical phenomenological framework, drawing on course concepts and theorists. Which concepts are most relevant? How do they illuminate your research phenomenon?</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">3. Methodological Implications (1,000-1,250 words)</p>
+                            <p class="definition-text">Discuss how your framework shapes your methodological approach. How will you collect and analyze data? What does critical phenomenology demand of your research practice?</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <p class="definition-term">4. Potential Contributions and Limitations (750-1,000 words)</p>
+                            <p class="definition-text">Discuss what your framework can offer and what its limitations might be. How does critical phenomenology position you to make a contribution to your field?</p>
+                        </div>
+                    </div>
+
+                    <div class="exercise-container">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">📝</div>
+                            <div>
+                                <h4 class="exercise-title">Framework Development Worksheet</h4>
+                                <p class="exercise-type">Final Planning Exercise</p>
+                            </div>
+                        </div>
+                        
+                        <div class="worksheet">
+                            <div class="worksheet-header">
+                                <h3 class="worksheet-title">Building Your Critical Phenomenological Framework</h3>
+                                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">1</span>
+                                <strong>Research Phenomenon: What specific phenomenon will your dissertation investigate?</strong>
+                                <textarea class="worksheet-input" rows="3" placeholder="Define your research phenomenon..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">2</span>
+                                <strong>Key Concepts: Which 3-5 concepts from this course are most relevant to your research?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="List and briefly explain each concept..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">3</span>
+                                <strong>Key Theorists: Which critical phenomenologists will anchor your framework? Why?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Identify your key theorists..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">4</span>
+                                <strong>Research Questions: Formulate 2-3 research questions that a critical phenomenological approach can address.</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Draft your research questions..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">5</span>
+                                <strong>Contribution: What will a critical phenomenological approach reveal that other approaches might miss?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Articulate your potential contribution..."></textarea>
+                            </div>
+
+                            <div class="worksheet-question">
+                                <span class="question-number">6</span>
+                                <strong>Next Steps: What additional reading or preparation do you need before beginning your dissertation research?</strong>
+                                <textarea class="worksheet-input" rows="4" placeholder="Plan your next steps..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-completion">
+                        <input type="checkbox" id="complete-week8" onchange="updateProgress()">
+                        <label for="complete-week8">I have completed all Week 8 materials and the course!</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================
+             RESOURCES
+             ================================ -->
+        <section id="resources">
+            <h2><span class="icon">📚</span> Additional Resources</h2>
+
+            <h3>Foundational Texts in Critical Phenomenology</h3>
+            <ul>
+                <li>Ahmed, S. (2006). <em>Queer Phenomenology: Orientations, Objects, Others</em>. Duke University Press.</li>
+                <li>de Beauvoir, S. (1949/2011). <em>The Second Sex</em>. Vintage Books.</li>
+                <li>Fanon, F. (1952/2008). <em>Black Skin, White Masks</em>. Grove Press.</li>
+                <li>Guenther, L. (2013). <em>Solitary Confinement: Social Death and Its Afterlives</em>. University of Minnesota Press.</li>
+                <li>hooks, b. (1994). <em>Teaching to Transgress: Education as the Practice of Freedom</em>. Routledge.</li>
+                <li>Merleau-Ponty, M. (1945/2012). <em>Phenomenology of Perception</em>. Routledge.</li>
+                <li>Young, I. M. (2005). <em>On Female Body Experience: "Throwing Like a Girl" and Other Essays</em>. Oxford University Press.</li>
+            </ul>
+
+            <h3>Journals for Critical Phenomenological Research</h3>
+            <ul>
+                <li><em>Phenomenology and the Cognitive Sciences</em></li>
+                <li><em>Continental Philosophy Review</em></li>
+                <li><em>Hypatia: A Journal of Feminist Philosophy</em></li>
+                <li><em>Philosophy & Social Criticism</em></li>
+                <li><em>Educational Philosophy and Theory</em></li>
+            </ul>
+
+            <h3>Professional Organizations</h3>
+            <ul>
+                <li>Society for Phenomenology and Existential Philosophy (SPEP)</li>
+                <li>International Association for Philosophy and Literature (IAPL)</li>
+                <li>Society for Philosophy and Geography</li>
+                <li>Feminist Phenomenology Network</li>
+            </ul>
+        </section>
+
+        <!-- ================================
+             DISSERTATION PREP
+             ================================ -->
+        <section id="dissertation" class="dissertation-prep">
+            <h2><span class="icon">🎓</span> Dissertation Preparation</h2>
+
+            <p>This section helps you track your progress toward developing a critical phenomenological dissertation framework. Use the milestones below to monitor your readiness.</p>
+
+            <h3>Dissertation Readiness Milestones</h3>
+            <div class="milestone-tracker">
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone1">
+                    <label class="milestone-text" for="milestone1">I can articulate the key differences between classical and critical phenomenology</label>
+                    <span class="milestone-week">Week 1</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone2">
+                    <label class="milestone-text" for="milestone2">I understand how embodiment shapes and is shaped by social structures</label>
+                    <span class="milestone-week">Week 2</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone3">
+                    <label class="milestone-text" for="milestone3">I can analyze how race, gender, and other axes of difference shape experience</label>
+                    <span class="milestone-week">Weeks 3-4</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone4">
+                    <label class="milestone-text" for="milestone4">I can apply spatial and temporal phenomenological concepts to educational contexts</label>
+                    <span class="milestone-week">Weeks 5-6</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone5">
+                    <label class="milestone-text" for="milestone5">I can conduct a critical phenomenological analysis using appropriate methods</label>
+                    <span class="milestone-week">Week 7</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone6">
+                    <label class="milestone-text" for="milestone6">I have developed a preliminary theoretical framework for my dissertation</label>
+                    <span class="milestone-week">Week 8</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone7">
+                    <label class="milestone-text" for="milestone7">I have identified 3-5 key theorists whose work will anchor my framework</label>
+                    <span class="milestone-week">Final</span>
+                </div>
+                <div class="milestone">
+                    <input type="checkbox" class="milestone-checkbox" id="milestone8">
+                    <label class="milestone-text" for="milestone8">I have completed and submitted my final synthesis paper</label>
+                    <span class="milestone-week">Final</span>
+                </div>
+            </div>
+
+            <h3>Weekly Meeting Preparation Checklist</h3>
+            <div class="handout">
+                <h4 class="handout-title">Before Each Weekly Meeting</h4>
+                <ul>
+                    <li>Complete all assigned readings and take notes</li>
+                    <li>Finish interactive exercises and worksheets</li>
+                    <li>Write your weekly reflection (500-750 words)</li>
+                    <li>Prepare 2-3 discussion questions</li>
+                    <li>Note any concepts requiring clarification</li>
+                    <li>Update your progress tracker</li>
+                    <li>Consider connections to your dissertation research</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--purple-deep); color: var(--white); padding: 30px 20px; text-align: center; margin-top: 40px;">
+        <p><strong>Critical Phenomenology</strong> | Independent Study | Spring 2026</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Southern Connecticut State University | Educational Leadership Doctoral Program</p>
+        <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.7;">This course is designed for asynchronous, independent study. For questions, contact your faculty mentor.</p>
+    </footer>
+
+    <script>
+        // ============================================
+        // COURSE FUNCTIONALITY
+        // ============================================
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            setupCharacterCounters();
+            setupKeyboardNavigation();
+        });
+
+        // Week module toggle
+        function toggleWeek(weekId) {
+            const content = document.getElementById(weekId + '-content');
+            const header = content.previousElementSibling;
+            const toggle = header.querySelector('.week-toggle');
+            const isExpanded = content.classList.contains('expanded');
+
+            content.classList.toggle('expanded');
+            toggle.textContent = isExpanded ? '▼' : '▲';
+            header.setAttribute('aria-expanded', !isExpanded);
+        }
+
+        // Philosopher card toggle
+        function togglePhilosopher(card) {
+            card.classList.toggle('expanded');
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const weeks = 8;
+            let completed = 0;
+
+            for (let i = 1; i <= weeks; i++) {
+                const checkbox = document.getElementById('complete-week' + i);
+                if (checkbox && checkbox.checked) {
+                    completed++;
+                    document.getElementById('week' + i).classList.add('completed');
+                } else {
+                    const weekEl = document.getElementById('week' + i);
+                    if (weekEl) weekEl.classList.remove('completed');
+                }
+            }
+
+            const percentage = Math.round((completed / weeks) * 100);
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = percentage + '%';
+
+            document.getElementById('weeksCompleted').textContent = completed;
+
+            // Count exercises, reflections, and quizzes
+            const exercises = document.querySelectorAll('.worksheet-input:not(:placeholder-shown)').length;
+            const reflections = document.querySelectorAll('.reflection-textarea:not(:placeholder-shown)').length;
+            const quizzes = document.querySelectorAll('.quiz-option.correct').length;
+
+            document.getElementById('exercisesCompleted').textContent = Math.min(exercises, 15);
+            document.getElementById('reflectionsWritten').textContent = Math.min(reflections, 8);
+            document.getElementById('quizzesPassed').textContent = quizzes;
+
+            // Save to localStorage
+            saveProgress();
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const progressData = {
+                weeks: {},
+                reflections: {},
+                worksheets: {},
+                milestones: {}
+            };
+
+            // Save week completions
+            for (let i = 1; i <= 8; i++) {
+                const checkbox = document.getElementById('complete-week' + i);
+                if (checkbox) {
+                    progressData.weeks['week' + i] = checkbox.checked;
+                }
+            }
+
+            // Save reflections
+            document.querySelectorAll('.reflection-textarea').forEach(textarea => {
+                if (textarea.value) {
+                    progressData.reflections[textarea.id] = textarea.value;
+                }
+            });
+
+            // Save worksheet inputs
+            document.querySelectorAll('.worksheet-input').forEach((input, index) => {
+                if (input.value) {
+                    progressData.worksheets['worksheet-' + index] = input.value;
+                }
+            });
+
+            // Save milestones
+            document.querySelectorAll('.milestone-checkbox').forEach(checkbox => {
+                progressData.milestones[checkbox.id] = checkbox.checked;
+            });
+
+            localStorage.setItem('criticalPhenomenologyCourse', JSON.stringify(progressData));
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('criticalPhenomenologyCourse');
+            if (!saved) return;
+
+            const progressData = JSON.parse(saved);
+
+            // Load week completions
+            if (progressData.weeks) {
+                Object.keys(progressData.weeks).forEach(key => {
+                    const checkbox = document.getElementById('complete-' + key);
+                    if (checkbox) {
+                        checkbox.checked = progressData.weeks[key];
+                    }
+                });
+            }
+
+            // Load reflections
+            if (progressData.reflections) {
+                Object.keys(progressData.reflections).forEach(key => {
+                    const textarea = document.getElementById(key);
+                    if (textarea) {
+                        textarea.value = progressData.reflections[key];
+                    }
+                });
+            }
+
+            // Load worksheet inputs
+            if (progressData.worksheets) {
+                document.querySelectorAll('.worksheet-input').forEach((input, index) => {
+                    const key = 'worksheet-' + index;
+                    if (progressData.worksheets[key]) {
+                        input.value = progressData.worksheets[key];
+                    }
+                });
+            }
+
+            // Load milestones
+            if (progressData.milestones) {
+                Object.keys(progressData.milestones).forEach(key => {
+                    const checkbox = document.getElementById(key);
+                    if (checkbox) {
+                        checkbox.checked = progressData.milestones[key];
+                    }
+                });
+            }
+
+            updateProgress();
+        }
+
+        // Save reflection
+        function saveReflection(weekId) {
+            const indicator = document.getElementById(weekId + '-saved');
+            indicator.classList.add('show');
+            saveProgress();
+            
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Character counters for reflections
+        function setupCharacterCounters() {
+            document.querySelectorAll('.reflection-textarea').forEach(textarea => {
+                const counterId = textarea.id + '-count';
+                const counter = document.getElementById(counterId) || 
+                    textarea.parentElement.querySelector('.char-count span');
+                
+                if (counter) {
+                    textarea.addEventListener('input', function() {
+                        counter.textContent = this.value.length;
+                    });
+                    // Initialize count
+                    counter.textContent = textarea.value.length;
+                }
+            });
+        }
+
+        // Quiz checking
+        function checkAnswer(button) {
+            const question = button.closest('.quiz-question');
+            const correct = question.dataset.correct;
+            const selected = question.querySelector('input:checked');
+            
+            if (!selected) {
+                alert('Please select an answer.');
+                return;
+            }
+
+            const options = question.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                const input = opt.querySelector('input');
+                if (input.value === correct) {
+                    opt.classList.add('correct');
+                } else if (input.checked) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            const isCorrect = selected.value === correct;
+            const feedbackCorrect = question.querySelector('.quiz-feedback.correct');
+            const feedbackIncorrect = question.querySelector('.quiz-feedback.incorrect');
+
+            feedbackCorrect.classList.remove('show');
+            feedbackIncorrect.classList.remove('show');
+
+            if (isCorrect) {
+                feedbackCorrect.classList.add('show');
+            } else {
+                feedbackIncorrect.classList.add('show');
+            }
+
+            updateProgress();
+        }
+
+        // Keyboard navigation for interactive elements
+        function setupKeyboardNavigation() {
+            document.querySelectorAll('.week-header, .philosopher-card, .flashcard').forEach(el => {
+                el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+        }
+
+        // Navigation active state
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-list a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Scroll spy for navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                const id = section.getAttribute('id');
+
+                if (scrollPos >= top && scrollPos < bottom) {
+                    document.querySelectorAll('.nav-list a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Auto-save on input
+        document.querySelectorAll('.reflection-textarea, .worksheet-input').forEach(input => {
+            input.addEventListener('blur', saveProgress);
+        });
+
+        document.querySelectorAll('.milestone-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', saveProgress);
+        });
+    </script>
+</body>
+</html>
